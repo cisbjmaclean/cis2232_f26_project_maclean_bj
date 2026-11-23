@@ -7,6 +7,9 @@ import ca.hccis.squash.jpa.entity.SquashMatch;
 import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.squash.repositories.SquashMatchRepository;
 import com.google.gson.Gson;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.info.Info;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,6 +28,8 @@ import java.util.Optional;
  * @since 20261110
  */
 @RestController
+@OpenAPIDefinition(info =
+@Info(title = "Squash Match Service", version = "1", description = "Services to work with squash match data"))
 @RequestMapping("/api/SquashMatchService/v1/squashMatches")
 public class SquashMatchService {
 
@@ -35,6 +40,7 @@ public class SquashMatchService {
         this.repo = repo;
     }
 
+    @Operation(summary = "Service to get all the squash matches")
     @GetMapping
     public ResponseEntity<List<SquashMatch>> getAll() {
 
