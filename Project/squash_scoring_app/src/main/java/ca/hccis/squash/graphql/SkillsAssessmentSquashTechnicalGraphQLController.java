@@ -3,6 +3,7 @@ package ca.hccis.squash.graphql;
 import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
 import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalBO;
+import ca.hccis.squash.util.CisUtility;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
@@ -48,6 +49,7 @@ public class SkillsAssessmentSquashTechnicalGraphQLController {
     public SkillsAssessmentSquashTechnical createAssessment(@Argument SkillsAssessmentSquashTechnicalInput input) {
         SkillsAssessmentSquashTechnical entity = input.toEntity();
         SkillsAssessmentSquashTechnicalBO.calculateTechnicalScore(entity);
+        entity.setCreatedDateTime(CisUtility.getCurrentDate("yyyy-MM-dd hh:mm:ss"));
         return repo.save(entity);
     }
 
