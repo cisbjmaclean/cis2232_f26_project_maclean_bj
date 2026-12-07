@@ -64,6 +64,12 @@
            th:if="${#fields.hasErrors('player1Name')}"
            th:errors="*{player1Name}"></p>
 
+        <!--            Show any business validation issues-->
+        <ul th:each="businessValidationError : ${businessValidationErrorsPlayer1Name}">
+            <li class="cd" th:text="${businessValidationError}"></li>
+        </ul>
+
+
         <!-- Player 2 -->
         <p>
             <label for="player2Name">Player 2 Name:</label>

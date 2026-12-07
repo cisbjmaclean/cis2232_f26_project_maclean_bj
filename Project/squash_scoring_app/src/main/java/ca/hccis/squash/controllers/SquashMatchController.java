@@ -1,14 +1,10 @@
 package ca.hccis.squash.controllers;
 
-import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalBO;
-import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalValidationBO;
 import ca.hccis.squash.bo.SquashMatchBO;
-import ca.hccis.squash.entity.SkillsAssessmentSquashTechnicalDto;
+import ca.hccis.squash.bo.SquashMatchValidationBO;
 import ca.hccis.squash.entity.SquashMatchDto;
-import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
 import ca.hccis.squash.jpa.entity.SquashMatch;
 import ca.hccis.squash.repositories.SquashMatchRepository;
-import ca.hccis.squash.util.CisUtility;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -52,6 +48,16 @@ public class SquashMatchController {
 
     @RequestMapping("")
     public String home(Model model) {
+
+        //***************************************
+        //Show all the squash matches in May
+        //S5 Note this is using a method from the repostiory other than findAllById which is one of
+        //   the requirements for S5.
+        //***************************************
+        for(SquashMatch current: _smr.findByMatchDateContaining("-05-")){
+            System.out.println(current);
+        }
+
         Iterable<SquashMatch> squashMatches = _smr.findAll();
         model.addAttribute("squashMatches",squashMatches);
         return "squashmatch/list";
@@ -114,10 +120,10 @@ public class SquashMatchController {
         boolean valid = true;
 
         //Sprint 5 business validation
-//        ArrayList<String> validationErrors = SkillsAssessmentSquashTechnicalValidationBO.validateAssessmentDate(skillsAssessmentSquashTechnical);
-//        if (validationErrors.size() > 0) {
-//            valid = false;
-//        }
+        ArrayList<String> validationErrors = SquashMatchValidationBO.validate(squashMatch);
+        if (validationErrors.size() > 0) {
+            valid = false;
+        }
 
         if (!valid || bindingResult.hasErrors()) {
             System.out.println("--------------------------------------------");
@@ -126,9 +132,8 @@ public class SquashMatchController {
                 System.out.println(error.getObjectName() + "-" + error.toString() + "-" + error.getDefaultMessage());
             }
             System.out.println("--------------------------------------------");
-//            skillsAssessmentSquashTechnical.setTechnicalScore(0);
             model.addAttribute("squashMatch", squashMatch);
-            //model.addAttribute("businessValidationErrorsAssessmentDate", validationErrors);
+            model.addAttribute("businessValidationErrorsPlayer1Name", validationErrors);
             return "squashmatch/add";
         }
 
