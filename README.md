@@ -51,3 +51,6 @@ Enter a player name and the report will return any rows that have that name 'lik
 
 Enter a player name and a date range and show the matches where that player played as either player 1 or player 2.  Give a drop down of all players as part of the user input. Show a chart of that players 
 matches in that time period and their total points in their matches.  The axis (horizontal) will be the opponents and the axis (vertical) will be the total scores in that match for the player and the opponent.
+
+### Video Review ###
+[Click here to view video review](https://hollandcollege-my.sharepoint.com/:v:/r/personal/bjmaclean_hollandcollege_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fbjmaclean_hollandcollege_com%2FDocuments%2FRecordings%2F2232%20S4S5A4%20Review-20261209_211939-Meeting%20Recording.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQrOZvptNOhgQ7mnt09P__IGEgUDwR0oZEPUhyCNnOYkr3vrjw)
