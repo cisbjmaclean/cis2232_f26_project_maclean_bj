@@ -1,9 +1,7 @@
 package ca.hccis.squash.rest;
 
 import ca.hccis.squash.bo.SquashMatchBO;
-import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
 import ca.hccis.squash.jpa.entity.SquashMatch;
-import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.squash.repositories.SquashMatchRepository;
 import com.google.gson.Gson;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;

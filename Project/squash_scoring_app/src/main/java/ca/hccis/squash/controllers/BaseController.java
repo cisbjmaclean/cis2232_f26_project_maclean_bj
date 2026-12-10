@@ -3,7 +3,6 @@ package ca.hccis.squash.controllers;
 import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
 import org.springframework.ui.Model;
 import ca.hccis.squash.repositories.CodeValueRepository;
-import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.squash.util.CisUtility;
 
 import jakarta.servlet.http.HttpSession;
@@ -24,11 +23,9 @@ import java.util.ArrayList;
 public class BaseController {
 
     private final CodeValueRepository _cvr;
-    private final SkillsAssessmentSquashTechnicalRepository _sastr;
 
     @Autowired
-    public BaseController(SkillsAssessmentSquashTechnicalRepository sastr, CodeValueRepository cvr) {
-        _sastr = sastr;
+    public BaseController(CodeValueRepository cvr) {
         _cvr = cvr;
     }
 
@@ -45,13 +42,7 @@ public class BaseController {
         //BJM 20200602 Issue#1 Set the current date in the session
         String currentDate = CisUtility.getCurrentDate("yyyy-MM-dd");
         session.setAttribute("currentDate", currentDate);
-
-        //BusPassBO.setBusPassTypes(_cvr, session);
-        ArrayList<SkillsAssessmentSquashTechnical> assessments = new ArrayList();
-        _sastr.findAll().forEach(assessments::add);
-        assessments.sort((a, b) -> a.getTechnicalScore().compareTo(b.getTechnicalScore()));
-        model.addAttribute("assessments", assessments);
-
+        
         return "index";
     }
 
