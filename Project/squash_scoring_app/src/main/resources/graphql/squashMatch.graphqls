@@ -1,0 +1,50 @@
+
+type SquashMatch {
+    id: Int
+    matchDate: String
+    createdDateTime: String
+    player1Name: String
+    player2Name: String
+
+    player1Game1Score: Int
+    player2Game1Score: Int
+    player1Game2Score: Int
+    player2Game2Score: Int
+    player1Game3Score: Int
+    player2Game3Score: Int
+    player1Game4Score: Int
+    player2Game4Score: Int
+    player1Game5Score: Int
+    player2Game5Score: Int
+
+    winnerName: String
+}
+
+input SquashMatchInput {
+    matchDate: String
+    createdDateTime: String
+    player1Name: String!
+    player2Name: String!
+
+    player1Game1Score: Int
+    player2Game1Score: Int
+    player1Game2Score: Int
+    player2Game2Score: Int
+    player1Game3Score: Int
+    player2Game3Score: Int
+    player1Game4Score: Int
+    player2Game4Score: Int
+    player1Game5Score: Int
+    player2Game5Score: Int
+}
+
+type Query {
+    squashMatches: [SquashMatch!]!
+    squashMatchById(id: Int!): SquashMatch
+}
+
+type Mutation {
+    createSquashMatch(input: SquashMatchInput!): SquashMatch!
+    updateSquashMatch(id: Int!, input: SquashMatchInput!): SquashMatch!
+    deleteSquashMatch(id: Int!): Boolean!
+}

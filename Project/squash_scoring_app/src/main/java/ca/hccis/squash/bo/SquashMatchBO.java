@@ -1,9 +1,7 @@
 package ca.hccis.squash.bo;
 
-import ca.hccis.squash.jpa.entity.SquashMatch;
-import ca.hccis.squash.dao.SkillsAssessmentSquashTechnicalDAO;
 import ca.hccis.squash.dao.SquashMatchDAO;
-import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
+import ca.hccis.squash.jpa.entity.SquashMatch;
 import ca.hccis.squash.util.CisUtilityFile;
 
 import java.util.ArrayList;
@@ -100,11 +98,8 @@ public class SquashMatchBO {
         SquashMatchDAO squashMatchDAO = new SquashMatchDAO();
         ArrayList<SquashMatch> squashMatches = squashMatchDAO.selectAllByName(name);
 
-        SkillsAssessmentSquashTechnicalDAO skillsAssessmentSquashTechnicalDAO = new SkillsAssessmentSquashTechnicalDAO();
-        ArrayList<SkillsAssessmentSquashTechnical> assessments = skillsAssessmentSquashTechnicalDAO.selectAllByAthleteAssessorName(name);
-
-//        //Also write the report to a file
-//        CisUtilityFile.writeReportToFile("athleteAssessorNameReport", assessments);
+        //Also write the report to a file
+        CisUtilityFile.writeReportToFile("squashMatchReport", squashMatches);
 
         return squashMatches;
     }

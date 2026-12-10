@@ -1,6 +1,5 @@
 package ca.hccis.squash.rest;
 
-import ca.hccis.squash.bo.SkillsAssessmentSquashTechnicalBO;
 import ca.hccis.squash.bo.SquashMatchBO;
 import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
 import ca.hccis.squash.jpa.entity.SquashMatch;
@@ -14,9 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-//import jakarta.ws.rs.*;
-//import jakarta.ws.rs.core.MediaType;
-//import jakarta.ws.rs.core.Response;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

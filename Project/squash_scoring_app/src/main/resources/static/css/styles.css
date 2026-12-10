@@ -172,10 +172,10 @@ TODO: change to html instead of using root.*/
 }
 
 
-/*better constrast, otherwise you can't see anything on a bad monitor.'*/
-body,p,strong,th{
-    color: #000 !important
-}
+/*!*better constrast, otherwise you can't see anything on a bad monitor.'*!*/
+/*body,p,strong,th{*/
+/*    color: #000 !important*/
+/*}*/
 
 
 /*overriding the hover*/
@@ -327,9 +327,9 @@ Arrange invoice list tittle and add button
     background-color: #fff;
 }
 
-.tableStyles th, td {
-    padding-right: 45px;
-}
+/*.tableStyles th, td {*/
+/*    padding-right: 45px;*/
+/*}*/
 
 .tableStyles th:first-child,
 .tableStyles td:first-child {
@@ -339,4 +339,10 @@ Arrange invoice list tittle and add button
 .tableStyles th:last-child,
 .tableStyles td:last-child {
     padding-right: 10px;
+}
+
+/* Fix squash match table header colors */
+#theData thead th {
+    background-color: #212529 !important;
+    color: #ffffff !important;
 }

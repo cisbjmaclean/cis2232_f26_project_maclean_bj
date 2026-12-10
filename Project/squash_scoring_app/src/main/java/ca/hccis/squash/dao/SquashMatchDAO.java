@@ -11,7 +11,7 @@ import java.util.*;
 public class SquashMatchDAO {
     private static ResultSet rs;
     private static Connection conn = null;
-    private static final Logger logger = LoggerFactory.getLogger(SkillsAssessmentSquashTechnicalDAO.class);
+    private static final Logger logger = LoggerFactory.getLogger(SquashMatchDAO.class);
 
     public SquashMatchDAO() {
 
