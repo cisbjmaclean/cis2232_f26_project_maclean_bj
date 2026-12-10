@@ -83,11 +83,18 @@ public class SquashMatchService {
 
         obj.setWinnerName(SquashMatchBO.determineWinner(obj));
 
-        if(obj.getId() != null && obj.getId().equals(0)){
+        if (obj.getId() != null && obj.getId().equals(0)) {
             obj.setId(null);
         }
+        SquashMatch saved = null;
+        try {
+            saved = repo.save(obj);
+        } catch (Exception e) {
 
-        SquashMatch saved = repo.save(obj);
+            return ResponseEntity
+                    .badRequest()
+                    .build();
+        }
 
         return ResponseEntity.ok(saved);
     }
